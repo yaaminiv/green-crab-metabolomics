@@ -3726,7 +3726,7 @@ percDiff.13v30.low_textMultipanel <- data.frame(label = c("13ºC: 23",
 ```{r}
 LIONterm_facets <- c("LION.0000003" = "glycerophospholipids",
                      "LION.0000010" = "glycerophosphocholines",
-                     "LION.0000095" = "headgroup with positive charge",
+                     "LION.0000095" = "positive headgroup charge",
                      "LION.0000465" = "neutral intrinsic curvature",
                      "LION.0012010" = "membrane component",
                      "LION.0012080" = "endoplasmic reticulum",
@@ -3758,7 +3758,7 @@ percDiff.13v30.figure <- percDiff.13v30.enriched %>% #Dataframe with percent dif
                                         axis.ticks.x = element_blank(),
                                         legend.position = "bottom", 
                                         legend.text = element_text(color = "black", size = 12), 
-                                        strip.text.x = element_text(size = 10, color = "black", face="bold"), 
+                                        strip.text.x = element_text(size = 8, color = "black", face="bold"), 
                                         strip.background = element_rect(color = "white"))
 percDiff.13v30.figure
 ```
@@ -3906,7 +3906,7 @@ percDiff.13v5.figure <- percDiff.13v5.enriched %>% #Dataframe with percent diffe
                                         axis.ticks.x = element_blank(),
                                         legend.position = "bottom", 
                                         legend.text = element_text(color = "black", size = 12), 
-                                        strip.text.x = element_text(size = 10, color = "black", face="bold"), 
+                                        strip.text.x = element_text(size = 8, color = "black", face="bold"), 
                                         strip.background = element_rect(color = "white"))
 percDiff.13v5.figure
 ```
@@ -4017,9 +4017,6 @@ enrichmentFigure
 
 ggsave("PLSDA/figures/percent-diff-enriched-pathways-multipanel.pdf", width = 11, height = 9, device = cairo_pdf) #Save figure
 ```
-
-- remove boxes around each facet label 
-
 #### Identify pairwise VIP in each module
 
 I'm only interested in finding the pairwise VIP associated with the treatment conditions that a specific module was associated with:
