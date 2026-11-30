@@ -3724,6 +3724,18 @@ percDiff.13v30.low_textMultipanel <- data.frame(label = c("13ºC: 23",
 ```
 
 ```{r}
+LIONterm_facets <- c("LION.0000003" = "glycerophospholipids",
+                     "LION.0000010" = "glycerophosphocholines",
+                     "LION.0000095" = "headgroup with positive charge",
+                     "LION.0000465" = "neutral intrinsic curvature",
+                     "LION.0012010" = "membrane component",
+                     "LION.0012080" = "endoplasmic reticulum",
+                     "LION.0000011" = "glycerophosphoethanolamines",
+                     "LION.0012081" = "mitochondrion") #Assign labels for facets
+LIONterm_facets
+```
+
+```{r}
 percDiff.13v30.figure <- percDiff.13v30.enriched %>% #Dataframe with percent differences
   ggplot(., aes(x = treatment, y = percDiff, color = treatment, fill = treatment)) +
   geom_point(pch = 21, position = position_dodge(width = 0.5), size = 2.5, alpha = 0.3) +
@@ -3732,7 +3744,7 @@ percDiff.13v30.figure <- percDiff.13v30.enriched %>% #Dataframe with percent dif
   geom_text(data = percDiff.13v30.high_textMultipanel, mapping = aes(x = x, y = y, label = label), inherit.aes = FALSE, size = 4, color = plotColors[1], hjust = 0) + #Add labels to each individual facet
   # annotate("text", label = "higher at 13ºC", x = 0.45, y = -70, size = 4, color = plotColors[2], hjust = 0) +
   geom_text(data = percDiff.13v30.low_textMultipanel, mapping = aes(x = x, y = y, label = label), inherit.aes = FALSE, size = 4, color = plotColors[2], hjust = 0) + #Add labels to each individual facet
-  facet_wrap(~LION.term) +
+  facet_wrap(~LION.term, labeller = labeller(LION.term = LIONterm_facets)) +
   ylab("Difference from 13ºC (%)") + #y axis label
   scale_fill_manual(name = "Temperature (ºC)", 
                     values = c(plotColors[3], plotColors[1]),
@@ -3880,7 +3892,7 @@ percDiff.13v5.figure <- percDiff.13v5.enriched %>% #Dataframe with percent diffe
   geom_text(data = percDiff.13v5.high_textMultipanel, mapping = aes(x = x, y = y, label = label), inherit.aes = FALSE, size = 4, color = plotColors[3], hjust = 0) + #Add labels to each individual facet
   # annotate("text", label = "higher at 13ºC", x = 0.45, y = -70, size = 4, color = plotColors[2], hjust = 0) +
   geom_text(data = percDiff.13v5.low_textMultipanel, mapping = aes(x = x, y = y, label = label), inherit.aes = FALSE, size = 4, color = plotColors[2], hjust = 0) + #Add labels to each individual facet
-  facet_wrap(~LION.term) +
+  facet_wrap(~LION.term, labeller = labeller(LION.term = LIONterm_facets)) +
   ylab("") + #y axis label
   scale_fill_manual(name = "Temperature (ºC)", 
                     values = c(plotColors[3], plotColors[1]),
