@@ -5293,7 +5293,7 @@ arginineBiosynthesisFigure <- transMetabData %>%
                       values = c("lightblue", "#2171B5", "grey80", "#525252", "salmon", "#CB181D"),
                       labels = c("5ºC at Day 4", "5ºC at Day 22", "13ºC at Day 4", "13ºC at Day 22", "30ºC at Day 4", "30ºC at Day 22")) +
   xlab("") + #Axis titles
-  ggtitle("B. Arginine Biosynthesis (ASCA PC 4)") +
+  ggtitle("B. Arginine Biosynthesis (PC 4)") +
   theme_classic(base_size = 15) + theme(plot.title = element_text(size = 15), 
                                         axis.text.x = element_blank(), 
                                         axis.ticks.x = element_blank(),
