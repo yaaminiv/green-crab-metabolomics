@@ -3550,7 +3550,7 @@ diablo.metPlot <- rowwiseAllData %>%
                                         legend.justification = c(0,1), legend.position = c(0,1), 
                                         legend.title = element_text(size = 10),
                                         legend.text = element_text(color = "black", size = 8), 
-                                        strip.text.x = element_text(size = 10, color = "black", face="bold"))
+                                        strip.text.x = element_text(size = 9.5, color = "black", face="bold"))
 diablo.metPlot
 ```
 
@@ -3578,7 +3578,7 @@ diabloLipid1 <- rowwiseAllData %>%
   ggtitle("Lipids Negatively Correlated with Myo-Inositol") +
   theme_classic(base_size = 15) + theme(axis.text.x = element_blank(), 
                                         axis.ticks.x = element_blank(),
-                                        strip.text.x = element_text(size = 7, color = "black", face="bold"))
+                                        strip.text.x = element_text(size = 9.5, color = "black", face="bold"))
 diabloLipid1
 ```
 
@@ -3606,9 +3606,22 @@ diabloLipid2 <- rowwiseAllData %>%
   ggtitle("Lipids Negatively Correlated with Hydroquinone") +
   theme_classic(base_size = 15) + theme(axis.text.x = element_blank(), 
                                         axis.ticks.x = element_blank(),
-                                        strip.text.x = element_text(size = 7, color = "black", face="bold"))
+                                        strip.text.x = element_text(size = 9.5, color = "black", face="bold"))
 diabloLipid2
 ```
+
+```{r}
+rowwiseAllData %>%
+  dplyr::select_if(colnames(.) %>% str_trim(., side = "both") %in% diablo.ML.VIP.group3[-1]) %>%
+  rownames_to_column(., var = "crab.ID") %>%
+  left_join(x = metabolomicsMetadata,
+            y = .,
+            by = "crab.ID") %>%
+  mutate(., treatment = gsub(pattern = "5", replacement = "05", x = treatment)) %>%
+  pivot_longer(., cols = -c(1:4), names_to = "compound", values_to = "value") %>%
+  mutate(., compound = str_trim(compound, side = "both")) %>%
+```
+
 
 ```{r}
 diabloLipid3 <- rowwiseAllData %>%
@@ -3619,6 +3632,8 @@ diabloLipid3 <- rowwiseAllData %>%
             by = "crab.ID") %>%
   mutate(., treatment = gsub(pattern = "5", replacement = "05", x = treatment)) %>%
   pivot_longer(., cols = -c(1:4), names_to = "compound", values_to = "value") %>%
+  mutate(., compound = str_trim(compound, side = "both")) %>%
+  mutate(., compound = gsub(pattern = "N-(eicosanoyl)sphingosine", replacement = "Cer(d18:1/20:0)", x = compound, fixed = TRUE)) %>%
   ggplot(., mapping = aes(x = treatment, y = value, color = treatment)) +
   facet_wrap(~compound, scales = "free_y") +
   ylab("") +
@@ -3634,13 +3649,13 @@ diabloLipid3 <- rowwiseAllData %>%
   ggtitle("Lipids Positively Correlated with Threonine") +
   theme_classic(base_size = 15) + theme(axis.text.x = element_blank(), 
                                         axis.ticks.x = element_blank(),
-                                        strip.text.x = element_text(size = 7, color = "black", face="bold"))
+                                        strip.text.x = element_text(size = 9.5, color = "black", face="bold"))
 diabloLipid3
 ```
 
 ```{r}
 (diablo.metPlot | (diabloLipid1 / diabloLipid2 / diabloLipid3)) + plot_layout(widths = c(1,3)) #Assemble plot and change column widths
-ggsave("DIABLO/figures/correlated-metabolties-lipids.pdf", height = 14, width = 11)
+ggsave("DIABLO/figures/correlated-metabolties-lipids.pdf", height = 14, width = 11.5)
 ```
 
 ##### Annotate output
