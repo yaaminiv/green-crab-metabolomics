@@ -65,6 +65,12 @@ rawTTR %>%
   filter(., number.swimmers == 0) #3 crabs with missing swimmers
 ```
 
+```{r}
+rawTTR %>%
+  filter(., number.swimmers == 1) %>% 
+  arrange(sex, carapace.width, weight) #10 observations with missing swimmers (likely 2 F, 3 M based on carapace measurements)
+```
+
 # Format data
 
 ```{r}
