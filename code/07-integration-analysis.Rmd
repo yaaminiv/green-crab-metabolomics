@@ -3124,8 +3124,10 @@ rowwiseAllData %>%
   mutate(., compound = str_trim(compound, side = "both")) %>%
   group_by(crab.ID, treatment, compound) %>%
   summarise_if(is.numeric, ~sum(., na.rm = TRUE)) %>%
+  mutate(compound = gsub("Phosphatidylethanolamine", "PE", x = compound)) %>%
+  mutate(compound = gsub("arachidonoylthiophosphorylcholine", "PC-S(20:4)", x = compound)) %>%
   ggplot(., mapping = aes(x = treatment, y = value, color = treatment)) +
-  facet_wrap(~compound, scales = "free_y") +
+  facet_wrap(~compound, scales = "free_y", ncol = 4) +
   ylab("ME 3 Compound Abundance") +
   geom_boxplot(width = 0.5, position = position_dodge(width = 0.5), alpha = 0.7) +
   geom_point(position = position_dodge(width = 0.5)) +
@@ -3141,8 +3143,8 @@ rowwiseAllData %>%
                                         legend.position = "bottom", 
                                         legend.title = element_text(size = 10),
                                         legend.text = element_text(color = "black", size = 8), 
-                                        strip.text.x = element_text(size = 4.5, color = "black", face="bold"))
-ggsave("combined-WCNA/figures/ME3-compound-abundance.pdf", height = 8.5, width = 11)
+                                        strip.text.x = element_text(size = 8.3, color = "black", face="bold"))
+ggsave("combined-WCNA/figures/ME3-compound-abundance.pdf", height = 11.5, width = 8.5)
 ```
 
 ```{r}
@@ -3159,7 +3161,7 @@ rowwiseAllData %>%
   group_by(crab.ID, treatment, compound) %>%
   summarise_if(is.numeric, ~sum(., na.rm = TRUE)) %>%
   ggplot(., mapping = aes(x = treatment, y = value, color = treatment)) +
-  facet_wrap(~compound, scales = "free_y") +
+  facet_wrap(~compound, scales = "free_y", ncol = 4) +
   ylab("ME 6 Compound Abundance") +
   geom_boxplot(width = 0.5, position = position_dodge(width = 0.5), alpha = 0.7) +
   geom_point(position = position_dodge(width = 0.5)) +
@@ -3175,8 +3177,8 @@ rowwiseAllData %>%
                                         legend.position = "bottom", 
                                         legend.title = element_text(size = 10),
                                         legend.text = element_text(color = "black", size = 8), 
-                                        strip.text.x = element_text(size = 7, color = "black", face="bold"))
-ggsave("combined-WCNA/figures/ME6-compound-abundance.pdf", height = 8.5, width = 11)
+                                        strip.text.x = element_text(size = 8, color = "black", face="bold"))
+ggsave("combined-WCNA/figures/ME6-compound-abundance.pdf", height = 11, width = 8.5)
 ```
 
 ```{r}
